@@ -1,2 +1,2 @@
 #!/bin/sh
-export PATH=${PATH}:${ATSHOME}/bin:${PATSHOME}/bin
+export PATH="$PATSHOME/bin:$ATSHOME/bin:$PATH"

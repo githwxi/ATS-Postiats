@@ -13,7 +13,13 @@ let
     builtins.readFile ../VERSION
   ));
 in rec {
-  tarball = pkgs.callPackage ./tarball.nix { inherit version; };
+  ats1 = pkgs.callPackage ./ats1.nix {};
+
+  tarball = pkgs.callPackage ./tarball.nix {
+    inherit version;
+    ats = ats1;
+    stdenv = pkgs.gcc13Stdenv;
+  };
 
   build   = pkgs.callPackage ./build.nix { inherit tarball version; };
 }
